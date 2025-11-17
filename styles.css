@@ -1,0 +1,269 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Merriweather:wght@700&display=swap');
+
+/* Custom Theme Colors */
+:root {
+    --bg-color: #f9fafb; /* light background */
+    --primary-color: #32a852; 
+    --secondary-color: #2cded5;
+    --text-color: #111827; /* dark gray */
+    --muted-color: #6b7280; /* medium gray */
+    --card-bg: #ffffff; /* white cards */
+}
+
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Header & Navigation */
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+    nav a:hover {
+        color: var(--secondary-color);
+    }
+
+/* Main Layout with Grid */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* Card Style for Sections */
+section, article {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+    section:hover, article:hover {
+        transform: translateY(-5px);
+    }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    background-color: var(--secondary-color);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+    .btn:hover {
+        background-color: #ea580c; /* darker orange */
+        transform: scale(1.05);
+    }
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+/* Responsive Grid */
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Animations */
+h1, h2 {
+    font-family: 'Merriweather', serif;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#contact-form {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: grid;
+    gap: 1rem;
+}
+
+    /* Labels */
+    #contact-form label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Inputs & Textarea */
+    #contact-form input,
+    #contact-form textarea {
+        width: 80%;
+        padding: 0.4rem;
+        border: 1px solid var(--muted-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+#clock {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    background-color: #668ff3;
+    border: 2px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    text-align: center;
+    width: fit-content;
+    margin: 2rem auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    letter-spacing: 2px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+/* Light Mode (default) */
+.light-mode {
+    background-color: #f9fafb; /* light background */
+    color: #111827; /* dark text */
+}
+
+/* Dark Mode */
+.dark-mode {
+    background-color: #111827; /* dark background */
+    color: #f9fafb; /* light text */
+}
+
+/* Headings */
+.light-mode h1,
+.light-mode h2,
+.light-mode h3 {
+    color: #1d4ed8; /* deep blue for headings */
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3 {
+    color: #f97316; /* orange accent for headings */
+}
+
+/* Links */
+.light-mode a {
+    color: #1d4ed8;
+    transition: color 0.3s ease;
+}
+
+    .light-mode a:hover {
+        color: #f97316;
+    }
+
+.dark-mode a {
+    color: #f97316;
+    transition: color 0.3s ease;
+}
+
+    .dark-mode a:hover {
+        color: #60a5fa; /* lighter blue hover in dark mode */
+    }
+
+/* Buttons */
+button, .btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.light-mode button,
+.light-mode .btn {
+    background-color: #1d4ed8;
+    color: #fff;
+}
+
+    .light-mode button:hover,
+    .light-mode .btn:hover {
+        background-color: #f97316;
+        transform: scale(1.05);
+    }
+
+.dark-mode button,
+.dark-mode .btn {
+    background-color: #f97316;
+    color: #fff;
+}
+
+    .dark-mode button:hover,
+    .dark-mode .btn:hover {
+        background-color: #2563eb; /* brighter blue */
+        transform: scale(1.05);
+    }
+
+/* Cards / Sections */
+section, article {
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.light-mode section,
+.light-mode article {
+    background-color: #ffffff;
+    color: #111827;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.dark-mode section,
+.dark-mode article {
+    background-color: #1f2937; /* dark gray card */
+    color: #f9fafb;
+    box-shadow: 0 4px 12px rgba(255,255,255,0.1);
+}
